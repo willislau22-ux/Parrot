@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.blend1
+*.mp4
+texture and head bang and behaviour/
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunny — Interactive 3D Sulphur-Crested Cockatoo</title>
+  </head>
+  <body>
+    <div id="canvas-wrap"></div>
+
+    <!-- Subtle loading badge while rigged GLB initializes -->
+    <div id="loading-badge" class="loading-badge">Loading Sunny (Tripo + Blender 3D)...</div>
+
+    <!-- Top-left Companion Card, Body Language & Care Meters -->
+    <aside class="hud-card top-left">
+      <div class="title-row">
+        <div class="crest-badge" aria-hidden="true"></div>
+        <div>
+          <h1>Sunny</h1>
+          <p class="species">Sulphur-Crested Cockatoo · <em>Cacatua galerita</em></p>
+        </div>
+      </div>
+
+      <div id="mood-pill" class="mood-pill">Crest Soft · Content &amp; Perched</div>
+      <div id="status-pill" class="status-pill">Content &amp; perched — say hello!</div>
+
+      <div class="meters">
+        <div class="meter">
+          <div class="meter-label"><span>Happiness</span><span id="val-happiness">78%</span></div>
+          <div class="meter-track"><div id="bar-happiness" class="meter-fill fill-happy"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-label"><span>Fullness</span><span id="val-fullness">66%</span></div>
+          <div class="meter-track"><div id="bar-fullness" class="meter-fill fill-full"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-label"><span>Playfulness</span><span id="val-playfulness">74%</span></div>
+          <div class="meter-track"><div id="bar-playfulness" class="meter-fill fill-play"></div></div>
+        </div>
+        <div class="meter">
+          <div class="meter-label"><span>Bond &amp; Trust</span><span id="val-bond">40%</span></div>
+          <div class="meter-track"><div id="bar-bond" class="meter-fill fill-bond"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Top-right Camera & Audio Controls -->
+    <aside class="hud-card top-right">
+      <div class="btn-row">
+        <button class="chip-btn active" data-cam="front" title="Front View">Front</button>
+        <button class="chip-btn" data-cam="closeup" title="Face Close-Up">Close-Up</button>
+        <button class="chip-btn" data-cam="side" title="Profile View">Profile</button>
+      </div>
+      <div class="btn-row">
+        <button id="btn-hello" class="chip-btn accent-btn">Say Hello</button>
+        <button id="btn-mute" class="chip-btn" title="Toggle Sound">Sound: On</button>
+      </div>
+    </aside>
+
+    <!-- Bottom Interactive Dock -->
+    <nav class="bottom-dock" aria-label="Cockatoo Interactions">
+      <!-- Petting Sub-bar -->
+      <div id="subbar-pet" class="subbar hidden">
+        <span class="subbar-hint">Stroke head, cheeks &amp; nape gently (avoid wings/tail!)</span>
+        <button id="btn-ruffle" class="action-btn">Feather Ruffle</button>
+        <button id="btn-beak-grind" class="action-btn">Cozy Beak Grind</button>
+      </div>
+
+      <!-- Feeding Sub-bar -->
+      <div id="subbar-feed" class="subbar hidden">
+        <div class="treat-group">
+          <button class="treat-btn active" data-treat="sunflower">Sunflower</button>
+          <button class="treat-btn" data-treat="almond">Almond</button>
+          <button class="treat-btn" data-treat="walnut">Walnut</button>
+          <button class="treat-btn" data-treat="apple">Apple</button>
+          <button class="treat-btn" data-treat="mango">Mango</button>
+          <button class="treat-btn" data-treat="broccoli">Broccoli</button>
+        </div>
+        <div class="divider"></div>
+        <button id="btn-hand-feed" class="action-btn primary">Hand-Feed</button>
+        <button id="btn-fill-bowl" class="action-btn">Fill Bowl</button>
+        <button id="btn-water" class="action-btn">Water Sip</button>
+      </div>
+
+      <!-- Play & Tricks Sub-bar -->
+      <div id="subbar-play" class="subbar hidden">
+        <button id="btn-peekaboo" class="action-btn primary">Peek-a-Boo!</button>
+        <button id="btn-bigwings" class="action-btn">Big Wings!</button>
+        <button id="btn-headbang" class="action-btn">Headbang!</button>
+        <button id="btn-walk" class="action-btn">Walk Perch</button>
+        <button id="btn-wave" class="action-btn">Wave Hi</button>
+        <div class="divider"></div>
+        <button id="btn-bell" class="action-btn">Brass Bell</button>
+        <button id="btn-ball" class="action-btn">Toss Ball</button>
+        <button id="btn-chew" class="action-btn">Chew Ring</button>
+        <div class="divider"></div>
+        <button id="btn-dance" class="action-btn">Dance Party</button>
+        <div class="groove-group" title="Snowball Dance Groove Style">
+          <button class="groove-btn active" data-groove="bitesTheDust">Bites the Dust</button>
+          <button class="groove-btn" data-groove="metal">Metal</button>
+          <button class="groove-btn" data-groove="bounce">Bounce</button>
+          <button class="groove-btn" data-groove="samba">Samba</button>
+        </div>
+      </div>
+
+      <!-- Primary Mode Bar -->
+      <div class="mode-bar">
+        <button class="mode-btn active" data-mode="orbit">Look / Orbit</button>
+        <button class="mode-btn" data-mode="pet">Pet (Scritch)</button>
+        <button class="mode-btn" data-mode="feed">Feed &amp; Water</button>
+        <button class="mode-btn" data-mode="play">Play &amp; Tricks</button>
+      </div>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
